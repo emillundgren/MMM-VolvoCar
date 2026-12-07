@@ -623,7 +623,7 @@
                     {# CENTRAL LOCK #}
                     {% if centralLock.value %}
                         <div class="item">
-                            <i class="fa-solid {{ 'fa-lock' if isLocked else 'fa-lock-open danger' }}"></i>
+                            <i class="fa-solid fa-fw {{ 'fa-lock' if isLocked else 'fa-lock-open danger' }}"></i>
 
                             <span>
                                 {{ ("LOCKED" if isLocked else "UNLOCKED") | translate }}

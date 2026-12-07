@@ -1,6 +1,6 @@
 {
 	"name": "mmm-volvocar",
-	"version": "3.1.0",
+	"version": "4.2.0",
 	"description": "A MagicMirror Module for displaying data from your Volvo car",
 	"repository": {
 		"type": "git",
