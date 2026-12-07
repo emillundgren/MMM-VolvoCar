@@ -1,223 +1,388 @@
 /*
 ** VARIABLES
 */
-:root {
-	--color-statusbar-default: #717582;
-	--color-statusbar-background: #35393d;
-	--color-warning: #ffc107;
-	--color-danger: #dc3545;
+.MMM-VolvoCar {
+    --color-statusbar-default: #a6ddc5;
+    --color-statusbar-background: #303235;
+    --color-statusbar-target: #344c42;
+    --color-statusbar-charging: #478c70;
+    --color-warning: #e4bf87;
+    --color-danger: #dc3545;
+    --color-divider: #383838;
+    --color-secondary: #aaa;
+    --bar-height: 10px;
 }
 
 /*
 ** BASE STRUCTURE
 */
 .MMM-VolvoCar .wrapper {
-	width: calc(100vw / 3);
-	min-width: 450px;
+    width: calc(100vw / 3);
+    min-width: 450px;
+    box-sizing: border-box;
 }
-
 .MMM-VolvoCar .container {
-	display: flex;
-	flex-wrap: wrap;
-	flex-direction: row;
-	align-items: center;
-	justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
 }
-.MMM-VolvoCar .container.info-icons {
-	align-items: flex-start !important;
-	justify-content: flex-start !important;
-}
-
-.MMM-VolvoCar .container>* {
-	flex: 0 0 auto;
-}
-
 .MMM-VolvoCar .item {
-	width: 50%;
+    width: 50%;
 }
-
 .MMM-VolvoCar .divider {
-	border-top: 1px dashed var(--color-text);
-	margin: 0.5em 0;
+    border-top: 1px solid var(--color-divider);
+    margin: 8px 0;
 }
 
 /*
 ** STYLE: header-image
 */
 .MMM-VolvoCar .header-image {
-	height: 150px;
-	position: relative;
+    height: 125px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    isolation: isolate;
+    overflow: hidden;
 }
+.MMM-VolvoCar .header-image > img {
+    position: absolute;
+    right: 0;
+    top: -12px;
+    width: 57%;
+    height: 145px;
+    object-fit: cover;
+    object-position: center;
 
-.MMM-VolvoCar .header-image>img {
-	height: 100%;
-	width: 100%;
-	object-fit: cover;
-	overflow: hidden;
-	position: absolute;
-	top: -25px;
-	left: 0px;
-	-webkit-mask-image: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 1)), to(rgba(0, 0, 0, 0)));
-	mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    transform: scale(var(--header-image-zoom, 1));
+    transform-origin: center center;
+
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+    z-index: -1;
 }
-
-.MMM-VolvoCar .header-image .container>*:first-child {
-	font-weight: 700;
+.MMM-VolvoCar .header-image .container {
+    width: 50%;
+    padding-top: 12px;
+    justify-content: flex-start;
+    text-align: left;
+    line-height: 1.25;
 }
-
-.MMM-VolvoCar .header-image .container>*:not(:first-child) {
-	font-weight: 300;
+.MMM-VolvoCar .header-image .container > *:first-child {
+    font-weight: 600;
+    font-size: 1.25em;
+    color: #eee;
 }
-
-.MMM-VolvoCar .header-image .container.layout-1>* {
-	width: 100%;
-	text-align: left;
+.MMM-VolvoCar .header-image .container > *:not(:first-child) {
+    font-weight: 300;
+    color: var(--color-secondary);
 }
-
-.MMM-VolvoCar .header-image .container.layout-2>* {
-	width: 50%;
-	text-align: left;
+.MMM-VolvoCar .header-image .container.layout-1 > * {
+    width: 100%;
 }
-
-.MMM-VolvoCar .header-image .container.layout-2>*:not(:first-child) {
-	text-align: right;
+.MMM-VolvoCar .header-image .container.layout-2 {
+    width: 100%;
+}
+.MMM-VolvoCar .header-image .container.layout-2 > * {
+    width: 50%;
+}
+.MMM-VolvoCar .header-image .container.layout-2 > *:not(:first-child) {
+    text-align: right;
+}
+.MMM-VolvoCar .header-image:has(.layout-2) > img {
+    right: 21.5%;
 }
 
 /*
 ** STYLE: statusbar
 */
-.MMM-VolvoCar .statusbar>.align-left {
-	width: 25% !important;
+.MMM-VolvoCar .statusbar {
+    margin: 4px 0 10px;
+}
+.MMM-VolvoCar .statusbar-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 7px;
+    text-align: left;
+}
+.MMM-VolvoCar .battery-statusbar .statusbar-heading > i {
+    color: var(--color-statusbar-default);
+}
+.MMM-VolvoCar .statusbar-value {
+    font-size: 1.65em;
+    font-weight: 600;
+    color: #eee;
+    line-height: 1;
+}
+.MMM-VolvoCar .statusbar-range {
+    color: var(--color-secondary);
+}
+.MMM-VolvoCar .statusbar-time {
+    margin-left: auto;
+    color: var(--color-secondary);
+}
+.MMM-VolvoCar .statusbar-container,
+.MMM-VolvoCar .leasing-track {
+    height: var(--bar-height);
+    background: var(--color-statusbar-background);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.MMM-VolvoCar .statusbar-bar,
+.MMM-VolvoCar .leasing-bar {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-statusbar-default);
+    transition: width .6s ease;
+}
+.MMM-VolvoCar .fuel-statusbar .statusbar-bar {
+    background: #b8bdc4;
+}
+/*
+** STYLE: statusbar - charging limit
+*/
+.MMM-VolvoCar .statusbar-progress,
+.MMM-VolvoCar .statusbar-container,
+.MMM-VolvoCar .statusbar-bar {
+    position: relative;
 }
 
-.MMM-VolvoCar .statusbar>.align-right {
-	width: 75% !important;
+.MMM-VolvoCar .statusbar-progress.has-charging-limit {
+    margin-bottom: calc(var(--font-size-xsmall, 15px) + 10px);
 }
 
-.MMM-VolvoCar .statusbar>div>.statusbar-container {
-	width: auto;
-	height: var(--font-size);
-	background: var(--color-statusbar-background);
-	border-radius: 1em;
+.MMM-VolvoCar .statusbar-target {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-statusbar-target);
 }
 
-.MMM-VolvoCar .statusbar>div>.statusbar-container>.statusbar-bar {
-	height: 100%;
-	text-align: center;
-	color: #000 !important;
-	font-size: var(--font-size-xsmall);
-	border-radius: 1em;
-	background: var(--color-statusbar-default);
+.MMM-VolvoCar .statusbar-marker {
+    position: absolute;
+    top: -4px;
+    height: calc(var(--bar-height) + 8px);
+    width: 2px;
+    background: #eee;
+    transform: translateX(-50%);
 }
 
-.MMM-VolvoCar .statusbar>div>.statusbar-container>.statusbar-bar>.statusbar-text {
-	line-height: var(--font-size);
+.MMM-VolvoCar .statusbar-marker-text {
+    position: absolute;
+    top: calc(var(--bar-height) + 7px);
+    transform: translateX(-50%);
+    font-size: var(--font-size-xsmall, 15px);
+    line-height: 1;
+    color: var(--color-secondary);
+    white-space: nowrap;
 }
 
+/*
+** STYLE: statusbar - charging animation
+*/
+
+/*
+** STYLE: statusbar - charging animation
+*/
 .MMM-VolvoCar .statusbar-bar.charging-animation {
-	background-image: repeating-linear-gradient(
-		135deg,
-		rgba(96, 188, 104, 0.75),
-		rgba(96, 188, 104, 0.75) 10px,
-		rgba(70, 152,  77, 0.75) 10px,
-		rgba(70, 152,  77, 0.75) 20px
-	) !important;
-	background-size: 84px !important;
-	background-position: 0px 0%;
+    background-image: linear-gradient(
+        135deg,
+        var(--color-statusbar-charging) 25%,
+        transparent 25%,
+        transparent 50%,
+        var(--color-statusbar-charging) 50%,
+        var(--color-statusbar-charging) 75%,
+        transparent 75%,
+        transparent
+    );
 
-	animation-name: statusbar-background-animation;
-	animation-duration: 3s;
-	animation-timing-function: linear;
-	animation-delay: 0s;
-	animation-iteration-count: infinite;
-	animation-direction: normal;
-	animation-fill-mode: forwards;
+    background-size: 20px 20px;
+    background-repeat: repeat;
+
+    animation-name: mmm-volvocar-charging-animation;
+    animation-duration: 1.2s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
 }
 
-@keyframes statusbar-background-animation {
-	from {
-		background-position-x: 0px;
-	}
+@keyframes mmm-volvocar-charging-animation {
+    from {
+        background-position: 0 0;
+    }
 
-	to {
-		background-position-x: 84px;
-	}
+    to {
+        background-position: 20px 0;
+    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .MMM-VolvoCar .statusbar-bar.charging-animation {
+        animation: none;
+    }
+
+    .MMM-VolvoCar .statusbar-bar,
+    .MMM-VolvoCar .leasing-bar {
+        transition: none;
+    }
+}
+
 
 /*
 ** STYLE: info-icons
 */
-.MMM-VolvoCar .info-icons>.item:nth-child(odd) {
-	text-align: left;
+.MMM-VolvoCar .container.info-icons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 0;
+}
+.MMM-VolvoCar .info-icons > .item {
+    width: auto;
+    text-align: left;
+    padding: 2px 8px;
+    box-sizing: border-box;
+}
+.MMM-VolvoCar .info-icons > .item:nth-child(even) {
+    text-align: right;
+}
+.MMM-VolvoCar .info-icons i, .MMM-VolvoCar .leasing-heading i {
+    margin-right: 7px;
+    color: #ccc;
 }
 
-.MMM-VolvoCar .info-icons>.item:nth-child(even) {
-	text-align: right;
+/*
+** STYLE: leasing-info
+*/
+.MMM-VolvoCar .leasing-heading,
+.MMM-VolvoCar .leasing-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.MMM-VolvoCar .leasing-heading {
+    color: #ddd;
+}
+.MMM-VolvoCar .leasing-heading strong {
+    font-weight: 600;
+}
+.MMM-VolvoCar .leasing-progress {
+    position: relative;
+    margin: 10px 0 8px;
+}
+.MMM-VolvoCar .leasing-marker {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: #eee;
+    transform: translateX(-50%);
+}
+.MMM-VolvoCar .leasing-details {
+    font-size: .72em;
+    color: var(--color-secondary);
+    line-height: 1.4;
+}
+
+/*
+** STYLE: leasing-info - color coding
+*/
+.MMM-VolvoCar .leasing-info.warning .leasing-bar {
+    background: var(--color-warning);
+}
+
+.MMM-VolvoCar .leasing-info.warning .leasing-balance {
+    color: var(--color-warning);
+}
+
+.MMM-VolvoCar .leasing-info.danger .leasing-bar {
+    background: var(--color-danger);
+}
+
+.MMM-VolvoCar .leasing-info.danger .leasing-balance {
+    color: var(--color-danger);
 }
 
 /*
 ** STYLE: alert-icons
 */
-.MMM-VolvoCar .alert-icons {
-	text-align: center;
+.MMM-VolvoCar .container.alert-icons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
 }
 
-.MMM-VolvoCar .alert-icons>.item {
-	width: auto;
-	font-size: var(--font-size-xsmall);
-	line-height: var(--font-size);
-	color: #000;
-	background-color: var(--color-warning) !important;
-	padding: 0 0.5em 0 0.5em;
-	margin: 0.5em 0.25em 0 0;
-	border-radius: 0.5em;
+.MMM-VolvoCar .alert-icons > .item {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    font-size: var(--font-size-xsmall);
+    color: var(--color-warning);
+
+    border: 1px solid var(--color-warning);
+    border-radius: 4px;
+    padding: 3px 8px;
+}
+
+.MMM-VolvoCar .alert-icons > .item > i {
+    flex-shrink: 0;
+}
+
+.MMM-VolvoCar .alert-icons > .item > span {
+    overflow-wrap: anywhere;
 }
 
 /*
 ** STYLE: last-updated
 */
-.MMM-VolvoCar .last-updated {
-	text-align: end;
+.MMM-VolvoCar .last-updated > .item {
+    width: 100%;
+    font-style: italic;
+    font-size: var(--font-size-xsmall);
+    color: var(--color-text-dimmed);
 }
-
-.MMM-VolvoCar .last-updated>.item {
-	width: 100%;
-	font-style: italic;
-	font-size: var(--font-size-xsmall);
-	color: var(--color-text-dimmed);
+.MMM-VolvoCar .last-updated p {
+    margin: 8px 0 0;
 }
 
 /*
 ** OVERRIDES
 */
 .MMM-VolvoCar .hide {
-	display: none !important;
+    display: none !important;
 }
-
 .MMM-VolvoCar .align-left {
-	text-align: left !important;
+    text-align: left !important;
 }
-
 .MMM-VolvoCar .align-center {
-	text-align: center !important;
+    text-align: center !important;
 }
-
 .MMM-VolvoCar .align-right {
-	text-align: right !important;
+    text-align: right !important;
 }
-
 .MMM-VolvoCar .warning {
-	color: var(--color-warning) !important;
+    color: var(--color-warning) !important;
 }
-
 .MMM-VolvoCar .warning-bg {
-	background-color: var(--color-warning) !important;
+    background-color: var(--color-warning) !important;
 }
-
 .MMM-VolvoCar .danger {
-	color: var(--color-danger) !important;
+    color: var(--color-danger) !important;
 }
-
 .MMM-VolvoCar .danger-bg {
-	background-color: var(--color-danger) !important;
+    background-color: var(--color-danger) !important;
 }

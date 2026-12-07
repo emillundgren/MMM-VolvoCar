@@ -23,10 +23,20 @@ Module.register("MMM-VolvoCar", {
         carVin: null,
         carFuelTankSize: 60,
 
+        // SETTINGS: Leasing Parameters
+        leasingCar: false,
+        leasingStartDate: null,
+        leasingEndDate: null,
+        leasingKmLimit: null,
+        leasingStartOdometer: 0,
+        leasingCostPerOverageKm: null,
+        leasingCostPerOverageKmCurrency: null,
+
         // SETTINGS: Display
 		// Header Image
 		hideHeaderImage: false,
 		headerImageLayout: 1,
+        headerImageZoomFactor: 1.0,
 		hideHeaderImageTextModel: false,
 		hideHeaderImageTextCustom: false,
 		headerImageCustomText: null,
@@ -37,6 +47,12 @@ Module.register("MMM-VolvoCar", {
 		useStatusbarColor: true,
 		statusbarColorDangerMinMax: [0, 10],
 		statusbarColorWarnMinMax: [11, 20],
+
+        // Leasing Info
+        hideLeasingInfo: false,
+        useLeasingbarColor: true,
+		leasingbarColorWarnMinMax: [5, 20],
+		leasingbarColorCritMinMax: [20, Infinity],
 
 		// Info Icons
 		hideInfoIcons: false,
@@ -71,6 +87,12 @@ Module.register("MMM-VolvoCar", {
         });
     },
 
+    getScripts: function () {
+		return [
+			'utils\\leasingInfoCalculation.js',
+		]
+	},
+
     getStyles: function () {
 		return [
 			'assets\\MMM-VolvoCar.css',
@@ -99,6 +121,7 @@ Module.register("MMM-VolvoCar", {
             qrCode:         this.qrCode,
             config:         this.config,
             carData:        this.carData,
+            leasingInfo:    !this.config.leasingCar ? null : leasingInfo.calculate(this.config, this.carData?.odometer?.data?.odometer?.value),
             lastUpdated:    this.lastUpdated,
         }
         return templateData
